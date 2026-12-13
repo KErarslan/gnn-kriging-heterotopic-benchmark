@@ -1,0 +1,16 @@
+Method,Data,NT,Inputs,Selected on inner folds,Fixed settings
+KED-sel,all,yes,"s, a","drift {lin, spline} × {raw, log}","one isotropic structure, WLS"
+KED-cv,all,yes,"s, a",drift × scale × structure (3) × anisotropy (25),"WLS, Eqs. (3)–(6)"
+KED-reml,all,yes,"s, a",structure and anisotropy by REML and AIC,drift and scale of KED-sel; Eq. (7)
+KED-local,WL,yes,"s, a",drift order × scale × k (16–128) × covariance,moving neighbourhood
+KED-ctx-sel / -cv,WL,yes,"s, a, ctx",feature set × scale (× structure × anisotropy for -cv),spline drift + context
+KED-local-ctx,WL,yes,"s, a, ctx",as KED-local,local drift + three context means
+GNN-K,all,yes,"s, a",dropout × transform × k × epochs,H = 64; Eqs. (12)–(14)
+GNN-K-iso,WL,yes,"s, a",as GNN-K,distance-only edge features
+GNN-K-ctx (-iso),WL,yes,"s, a, ctx",as GNN-K,nine context features
+GNN-SAGE,Jura,no,"s, a",as GNN-K,mean aggregation
+GNN-GCN (-ctx),all,no,"s, a (, ctx)",as GNN-K,shared weights; Eq. (15)
+NN-GLS,"Jura, Meuse",yes*,"s, a","dropout × transform × H ∈ {64, 128} × epochs","GLS loss, Eq. (16); kriged residual"
+GNN-sel,"Jura, Meuse",---,"s, a",one of seven neural candidates,inner-fold score of each candidate
+Avg,"Jura, Meuse",---,"s, a",---,½ (GNN-sel + KED-sel)
+RK-MLP-v3-ctx,WL,yes*,"s, a, ctx",as the MLP trend,kriged out-of-fold residuals

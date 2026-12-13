@@ -1,0 +1,159 @@
+=== Walker Lake MAE (test = all points outside the sample) ===
+         GNN-K  GNN-K-iso  GNN-K-ctx  GNN-K-ctx-iso  RK-MLP-v3-ctx  KED-sel  KED-cv  KED-reml  KED-ctx-sel  KED-ctx-cv
+sample                                                                                                                
+classic   45.3       51.8       36.0           36.0           47.1     55.2    53.1      55.0         48.8        47.5
+rep1      43.4       44.3       38.4           38.6           42.6     58.8    55.9      53.8         44.8        44.2
+rep2      45.3       46.2       39.2           40.0           40.7     71.4    58.2      57.7         49.9        47.7
+rep3      45.7       46.1       38.0           37.8           39.6     67.8    56.8      55.6         55.6        52.9
+rep4      48.0       52.2       36.9           35.3           39.8     68.9    58.7      55.8         53.8        51.6
+rep5      43.1       48.0       38.2           37.0           40.8     55.9    53.2      51.3         53.9        48.0
+
+=== MAE ratios (< 1: first method has the lower MAE) ===
+         GNN-K-iso/GNN-K  GNN-K/KED-sel  GNN-K/KED-cv  GNN-K/KED-reml  GNN-K-iso/KED-cv  GNN-K-ctx/KED-ctx-cv  GNN-K-ctx-iso/KED-ctx-cv  RK-MLP-v3-ctx/KED-ctx-cv
+sample                                                                                                                                                           
+classic            1.144          0.821         0.853           0.823             0.976                 0.757                     0.757                     0.992
+rep1               1.022          0.739         0.776           0.807             0.793                 0.867                     0.871                     0.963
+rep2               1.019          0.635         0.779           0.786             0.793                 0.821                     0.838                     0.853
+rep3               1.007          0.674         0.806           0.822             0.812                 0.718                     0.716                     0.750
+rep4               1.088          0.696         0.818           0.860             0.890                 0.714                     0.684                     0.770
+rep5               1.114          0.771         0.810           0.841             0.903                 0.795                     0.770                     0.849
+
+--- Pre-declared rules (Stage 7 markdown) ---
+R7a: GNN-K-iso/GNN-K geo. mean 1.064; GNN-K-iso vs KED-cv: 4/6 samples < 0.90, geo. mean 0.858 → REDUCED
+R7b: GNN-K vs KED-cv: 6/6 samples < 0.90, geo. mean 0.806 → PERSISTS | GNN-K vs KED-reml: 6/6 samples < 0.90, geo. mean 0.823 → PERSISTS
+R7c: GNN-K-ctx vs KED-ctx-cv: 6/6 samples < 0.90, geo. mean 0.777 → PERSISTS
+
+=== Selected KED models, Walker Lake samples ===
+    sample     method  logV  ctx structure  theta    r  nugget                                                                                          comps
+wl_classic     KED-cv  True None   sph+sph  45.00 1.50    0.16  [[sph, 0.2054340461680444, 56.562811974129254], [sph, 0.4348287139733827, 791.4355449919987]]
+wl_classic   KED-reml  True None       sph 133.03 1.47    0.00                                                 [[sph, 0.9714920198812086, 79.39038375574876]]
+wl_classic KED-ctx-cv  True  all   sph+sph   0.00 1.00    0.09 [[sph, 0.11479114304288869, 39.09549047180871], [sph, 0.19740741372586773, 532.2491717927093]]
+   wl_rep1     KED-cv False None   sph+sph  90.00 1.50  737.94     [[sph, 11587.84806314433, 34.0663163562331], [sph, 16073.982931390654, 650.8123476815557]]
+   wl_rep1   KED-reml  True None       exp   0.00 1.00    0.08                                                 [[exp, 0.624696827159611, 120.07839760121281]]
+   wl_rep1 KED-ctx-cv  True    m       exp  90.00 2.50    0.11                                                [[exp, 0.39580237335830243, 305.8253827003594]]
+   wl_rep2     KED-cv  True None   sph+sph 112.50 1.50    0.18  [[sph, 0.15866028657839837, 59.57920545454695], [sph, 0.6847927688263864, 757.0818754413222]]
+   wl_rep2   KED-reml  True None       sph 119.90 1.33    0.13                                                 [[sph, 0.6844044280280197, 112.7027328772913]]
+   wl_rep2 KED-ctx-cv  True    m       exp 112.50 1.50    0.19                                                 [[exp, 0.5402249910857813, 757.0921158545268]]
+   wl_rep3     KED-cv  True None   sph+sph 112.50 1.50    0.19  [[sph, 0.20469016446260352, 68.19008540967381], [sph, 0.6895553035808298, 779.8680583653199]]
+   wl_rep3   KED-reml  True None       sph 121.54 1.45    0.10                                                [[sph, 0.6627549469969807, 107.61907596371525]]
+   wl_rep3 KED-ctx-cv  True    m       exp   0.00 1.00    0.20                                                  [[exp, 0.5094872584610974, 552.084122324189]]
+   wl_rep4     KED-cv False None   sph+sph  90.00 1.50 4016.76    [[sph, 8528.50241277638, 52.644687771563504], [sph, 15469.290838917437, 563.8084312428392]]
+   wl_rep4   KED-reml False None       exp 106.56 1.70  811.16                                                   [[exp, 18233.535947660715, 90.118540970008]]
+   wl_rep4 KED-ctx-cv  True  all   sph+sph  67.50 4.00    0.13 [[sph, 0.08792658754663474, 31.52368785714001], [sph, 0.19853474627568277, 301.8804315891527]]
+   wl_rep5     KED-cv  True None       exp  90.00 1.50    0.21                                                  [[exp, 0.50853638322625, 214.05504660818372]]
+   wl_rep5   KED-reml  True None       exp 123.91 1.66    0.12                                                [[exp, 0.6129325324246431, 170.71966303328617]]
+   wl_rep5 KED-ctx-cv  True    m   sph+sph  22.50 1.50    0.17  [[sph, 0.12427094553133995, 30.28342943408712], [sph, 0.7193678186884307, 759.8752230552017]]
+
+=== Proxy fields: geo. mean ratios (yeniden = reconstructed, döndürülmüş = rotated) ===
+                     GNN-K/KED-cv  GNN-K/KED-reml  GNN-K-iso/KED-cv  GNN-K-ctx/KED-ctx-cv
+condition                                                                                
+yeniden                     0.959           0.997             0.916                 0.892
+ayrıntı-döndürülmüş         1.017           1.022               NaN                   NaN
+düzey-döndürülmüş           1.032           1.003               NaN                   NaN
+döndürülmüş                 1.154           1.111             1.166                 1.281
+R7d (GNN-K/KED-cv): reconstructed < 0.90 in 0/5, rotated ≥ 0.95 in 5/5 → coupling pattern NOT reproduced
+R7d (GNN-K-ctx/KED-ctx-cv): reconstructed < 0.90 in 2/5, rotated ≥ 0.95 in 5/5 → coupling pattern NOT reproduced
+
+=== Jura repcv MAE ===
+target       Zn     Cd     Cu      Pb
+method                               
+GNN-K     8.088  0.365  5.986  10.091
+GNN-sel   8.307  0.369  5.765   9.386
+KED-cv    8.682  0.384  6.110  10.359
+KED-reml  8.681  0.382  6.099  10.703
+KED-sel   8.544  0.385  6.201  10.941
+NN-GLS    8.103  0.363  5.739   9.108
+Ort       8.056  0.366  5.749   9.744
+RK        8.543  0.401  6.235  10.349
+--- Jura: one Holm family (exploratory, Stage 7) ---
+target        A        B   MAE_A   MAE_B   diff_%      p  p_holm
+    Zn   KED-cv  KED-sel  8.6821  8.5437   1.6197 0.1647  1.0000
+    Zn KED-reml  KED-sel  8.6811  8.5437   1.6075 0.2324  1.0000
+    Zn    GNN-K   KED-cv  8.0877  8.6821  -6.8460 0.0722  1.0000
+    Zn    GNN-K KED-reml  8.0877  8.6811  -6.8348 0.0632  1.0000
+    Zn   NN-GLS   KED-cv  8.1030  8.6821  -6.6699 0.0012  0.0356
+    Zn   NN-GLS KED-reml  8.1030  8.6811  -6.6586 0.0022  0.0645
+    Zn  GNN-sel   KED-cv  8.3072  8.6821  -4.3183 0.1210  1.0000
+    Zn      Ort   KED-cv  8.0563  8.6821  -7.2083 0.0000  0.0001
+    Cd   KED-cv  KED-sel  0.3840  0.3854  -0.3536 0.6199  1.0000
+    Cd KED-reml  KED-sel  0.3820  0.3854  -0.8893 0.5514  1.0000
+    Cd    GNN-K   KED-cv  0.3653  0.3840  -4.8708 0.1478  1.0000
+    Cd    GNN-K KED-reml  0.3653  0.3820  -4.3566 0.1479  1.0000
+    Cd   NN-GLS   KED-cv  0.3635  0.3840  -5.3487 0.0844  1.0000
+    Cd   NN-GLS KED-reml  0.3635  0.3820  -4.8371 0.1465  1.0000
+    Cd  GNN-sel   KED-cv  0.3688  0.3840  -3.9546 0.3070  1.0000
+    Cd      Ort   KED-cv  0.3658  0.3840  -4.7538 0.0179  0.4289
+    Cu   KED-cv  KED-sel  6.1105  6.2007  -1.4550 0.5641  1.0000
+    Cu KED-reml  KED-sel  6.0992  6.2007  -1.6370 0.6791  1.0000
+    Cu    GNN-K   KED-cv  5.9864  6.1105  -2.0306 0.9728  1.0000
+    Cu    GNN-K KED-reml  5.9864  6.0992  -1.8493 0.6514  1.0000
+    Cu   NN-GLS   KED-cv  5.7392  6.1105  -6.0749 0.0593  1.0000
+    Cu   NN-GLS KED-reml  5.7392  6.0992  -5.9011 0.2074  1.0000
+    Cu  GNN-sel   KED-cv  5.7653  6.1105  -5.6478 0.1588  1.0000
+    Cu      Ort   KED-cv  5.7494  6.1105  -5.9081 0.0007  0.0203
+    Pb   KED-cv  KED-sel 10.3594 10.9412  -5.3175 0.0453  0.9967
+    Pb KED-reml  KED-sel 10.7031 10.9412  -2.1761 0.0146  0.3657
+    Pb    GNN-K   KED-cv 10.0908 10.3594  -2.5926 0.9421  1.0000
+    Pb    GNN-K KED-reml 10.0908 10.7031  -5.7206 0.8929  1.0000
+    Pb   NN-GLS   KED-cv  9.1080 10.3594 -12.0798 0.0115  0.2997
+    Pb   NN-GLS KED-reml  9.1080 10.7031 -14.9031 0.0034  0.0962
+    Pb  GNN-sel   KED-cv  9.3856 10.3594  -9.4002 0.0232  0.5342
+    Pb      Ort   KED-cv  9.7443 10.3594  -5.9379 0.0051  0.1372
+--- Jura: selected structures / anisotropy (share of folds) ---
+          aniso_share  exp  sph  sph+sph
+method                                  
+KED-cv           0.99   16    2       82
+KED-reml         0.64   41   22       37
+
+=== Meuse repcv MAE ===
+target         Zn     Cd     Cu      Pb
+method                                 
+GNN-K     129.586  0.923  8.525  44.872
+GNN-sel   125.219  0.983  8.224  46.247
+KED-cv    113.526  1.044  8.343  41.990
+KED-reml  119.522  1.070  8.277  41.865
+KED-sel   113.346  1.061  7.835  41.191
+NN-GLS    118.426  1.015  8.043  42.339
+Ort       117.539  0.947  7.866  42.668
+RK        114.996  1.052  8.235  41.578
+--- Meuse: one Holm family (exploratory, Stage 7) ---
+target        A        B    MAE_A    MAE_B   diff_%      p  p_holm
+    Zn   KED-cv  KED-sel 113.5256 113.3460   0.1585 0.8136  1.0000
+    Zn KED-reml  KED-sel 119.5218 113.3460   5.4487 0.0720  1.0000
+    Zn    GNN-K   KED-cv 129.5863 113.5256  14.1472 0.0002  0.0071
+    Zn    GNN-K KED-reml 129.5863 119.5218   8.4206 0.0243  0.6312
+    Zn   NN-GLS   KED-cv 118.4262 113.5256   4.3167 0.0426  1.0000
+    Zn   NN-GLS KED-reml 118.4262 119.5218  -0.9167 0.9900  1.0000
+    Zn  GNN-sel   KED-cv 125.2192 113.5256  10.3005 0.0003  0.0081
+    Zn      Ort   KED-cv 117.5389 113.5256   3.5352 0.2391  1.0000
+    Cd   KED-cv  KED-sel   1.0444   1.0609  -1.5569 0.9459  1.0000
+    Cd KED-reml  KED-sel   1.0698   1.0609   0.8359 0.8807  1.0000
+    Cd    GNN-K   KED-cv   0.9234   1.0444 -11.5835 0.3961  1.0000
+    Cd    GNN-K KED-reml   0.9234   1.0698 -13.6816 0.2696  1.0000
+    Cd   NN-GLS   KED-cv   1.0153   1.0444  -2.7840 0.3931  1.0000
+    Cd   NN-GLS KED-reml   1.0153   1.0698  -5.0909 0.5225  1.0000
+    Cd  GNN-sel   KED-cv   0.9829   1.0444  -5.8860 0.8358  1.0000
+    Cd      Ort   KED-cv   0.9465   1.0444  -9.3718 0.0062  0.1666
+    Cu   KED-cv  KED-sel   8.3430   7.8346   6.4890 0.0009  0.0281
+    Cu KED-reml  KED-sel   8.2774   7.8346   5.6518 0.0048  0.1334
+    Cu    GNN-K   KED-cv   8.5247   8.3430   2.1779 0.2144  1.0000
+    Cu    GNN-K KED-reml   8.5247   8.2774   2.9876 0.1519  1.0000
+    Cu   NN-GLS   KED-cv   8.0428   8.3430  -3.5983 0.2604  1.0000
+    Cu   NN-GLS KED-reml   8.0428   8.2774  -2.8344 0.4771  1.0000
+    Cu  GNN-sel   KED-cv   8.2243   8.3430  -1.4223 0.9005  1.0000
+    Cu      Ort   KED-cv   7.8659   8.3430  -5.7189 0.0334  0.8341
+    Pb   KED-cv  KED-sel  41.9897  41.1909   1.9393 0.0981  1.0000
+    Pb KED-reml  KED-sel  41.8653  41.1909   1.6373 0.6044  1.0000
+    Pb    GNN-K   KED-cv  44.8716  41.9897   6.8635 0.0478  1.0000
+    Pb    GNN-K KED-reml  44.8716  41.8653   7.1810 0.0435  1.0000
+    Pb   NN-GLS   KED-cv  42.3387  41.9897   0.8312 0.4477  1.0000
+    Pb   NN-GLS KED-reml  42.3387  41.8653   1.1308 0.6629  1.0000
+    Pb  GNN-sel   KED-cv  46.2471  41.9897  10.1393 0.0017  0.0501
+    Pb      Ort   KED-cv  42.6681  41.9897   1.6157 0.8666  1.0000
+--- Meuse: selected structures / anisotropy (share of folds) ---
+          aniso_share  exp  sph  sph+sph
+method                                  
+KED-cv           0.99   30   31       39
+KED-reml         0.65   51   37       12
+
+Saved to /content/drive/MyDrive/GNN_Jura_Benchmark/results_v18

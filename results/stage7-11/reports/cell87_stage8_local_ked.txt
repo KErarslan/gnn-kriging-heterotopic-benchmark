@@ -1,0 +1,40 @@
+0 of 26 settings to run with 2 workers
+Local KED done (0.0 min)
+
+=== Walker Lake MAE ===
+         GNN-K  GNN-K-iso  GNN-K-ctx  GNN-K-ctx-iso  KED-sel  KED-cv  KED-local  KED-ctx-cv  KED-local-ctx
+sample                                                                                                    
+classic   45.3       51.8       36.0           36.0     55.2    53.1       54.0        47.5           50.1
+rep1      43.4       44.3       38.4           38.6     58.8    55.9       47.4        44.2           45.4
+rep2      45.3       46.2       39.2           40.0     71.4    58.2       49.8        47.7           48.9
+rep3      45.7       46.1       38.0           37.8     67.8    56.8       44.1        52.9           46.2
+rep4      48.0       52.2       36.9           35.3     68.9    58.7       50.6        51.6           50.7
+rep5      43.1       48.0       38.2           37.0     55.9    53.2       49.5        48.0           51.4
+
+=== MAE ratios (< 1: first method has the lower MAE) ===
+         GNN-K/KED-local  GNN-K-iso/KED-local  GNN-K-ctx/KED-local-ctx  GNN-K-ctx-iso/KED-local-ctx  KED-local/KED-cv  KED-local-ctx/KED-ctx-cv
+sample                                                                                                                                         
+classic            0.839                0.960                    0.718                        0.718             1.016                     1.055
+rep1               0.916                0.936                    0.845                        0.849             0.847                     1.026
+rep2               0.911                0.928                    0.802                        0.818             0.855                     1.024
+rep3               1.036                1.044                    0.822                        0.819             0.777                     0.874
+rep4               0.950                1.033                    0.727                        0.696             0.861                     0.982
+rep5               0.871                0.970                    0.743                        0.720             0.930                     1.070
+
+--- Pre-declared rules (Stage 8 markdown) ---
+R8a: GNN-K vs KED-local: 2/6 samples < 0.90, geo. mean 0.918 → REDUCED
+R8b: GNN-K-ctx-iso vs KED-local-ctx: 6/6 samples < 0.90, geo. mean 0.768 → PERSISTS
+
+=== Local KED choices (all 26 settings) ===
+                        order         logv                               k            cov_choice
+method                                                                                          
+KED-local      {2: 15, 1: 11}  {False: 26}          {16: 14, 32: 8, 64: 4}  {'cv': 22, 'iso': 4}
+KED-local-ctx  {2: 15, 1: 11}  {False: 26}  {32: 11, 16: 6, 64: 5, 128: 4}  {'cv': 22, 'iso': 4}
+
+=== Proxy fields: geo. mean ratios (R8c, descriptive) ===
+                     GNN-K/KED-cv  GNN-K/KED-local  GNN-K-ctx/KED-ctx-cv  GNN-K-ctx/KED-local-ctx
+condition                                                                                        
+yeniden                     0.959            0.894                 0.892                    0.762
+ayrıntı-döndürülmüş         1.017            0.956                   NaN                      NaN
+düzey-döndürülmüş           1.032            0.978                   NaN                      NaN
+döndürülmüş                 1.154            1.043                 1.281                    1.010

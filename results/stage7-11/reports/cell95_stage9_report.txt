@@ -1,0 +1,92 @@
+=== Stage 9: geo. mean MAE ratios per condition and anisotropy (4 fields each; < 1: first method has the lower MAE) ===
+            GNN-K-ctx/KED-best  GNN-K/KED-best  GNN-GCN-ctx/KED-best  GNN-K/KED-local  GNN-K-ctx/KED-local-ctx  KED-local/KED-cv  GNN-K-ctx-iso/GNN-K-ctx
+cond     A                                                                                                                                               
+add      1               1.224           1.178                 1.532            1.179                    1.228             1.000                    1.014
+         3               1.265           1.148                 1.769            1.165                    1.262             0.985                    0.993
+mult_w0  1               1.159           1.139                 1.512            1.135                    1.147             0.996                    1.024
+         3               1.244           1.224                 1.759            1.224                    1.225             0.947                    1.001
+mult_w05 1               1.158           1.117                 1.562            1.095                    1.147             1.004                    1.041
+         3               1.107           1.104                 1.644            1.116                    1.141             1.000                    1.007
+mult_w1  1               1.135           1.102                 1.585            1.084                    1.127             1.003                    1.004
+         3               1.136           1.169                 1.696            1.120                    1.157             0.982                    1.007
+
+KED-best chosen (inner folds):
+KED-best  KED-ctx-cv  KED-cv  KED-local  KED-local-ctx
+cond                                                  
+add                0       2          5              1
+mult_w0            0       0          7              1
+mult_w05           2       0          5              1
+mult_w1            5       0          0              3
+
+--- Pre-declared rules (Stage 9 markdown), A = 1 and A = 3 pooled (8 fields per condition) ---
+  add      : GNN-K-ctx/KED-best geo. mean 1.244; 0/8 fields < 0.90
+  mult_w0  : GNN-K-ctx/KED-best geo. mean 1.201; 0/8 fields < 0.90
+  mult_w05 : GNN-K-ctx/KED-best geo. mean 1.132; 0/8 fields < 0.90
+  mult_w1  : GNN-K-ctx/KED-best geo. mean 1.136; 0/8 fields < 0.90
+S9a (add: no advantage, geo. mean ≥ 0.95): HOLDS
+S9b (non-stationary level alone: geo. mean ≥ 0.90): HOLDS
+S9c (coupled level, w = 1: ≥ 6/8 fields < 0.90): FAILS
+S9d (advantage grows with coupling, w0 > w05 > w1): FAILS
+Mechanism (non-linear coupling of the level to the auxiliary's context): NOT SUPPORTED
+saved FigS9a_synthetic_fields
+saved FigS9b_synthetic_ratios
+
+=== Walker Lake MAE with GCN ===
+         GNN-SAGE  GNN-GCN  GNN-K  GNN-GCN-ctx  GNN-K-ctx  KED-cv  KED-ctx-cv  KED-local-ctx
+sample                                                                                      
+classic      54.1    146.5   45.3        131.1       36.0    53.1        47.5           50.1
+rep1         54.4    132.7   43.4        126.2       38.4    55.9        44.2           45.4
+rep2         55.8    125.3   45.3        121.6       39.2    58.2        47.7           48.9
+rep3         55.5    127.5   45.7        120.7       38.0    56.8        52.9           46.2
+rep4         56.1    131.8   48.0        121.5       36.9    58.7        51.6           50.7
+rep5         60.2    136.8   43.1        119.7       38.2    53.2        48.0           51.4
+GCN-ctx/KED-ctx-cv geo. mean 2.540; GCN-ctx/GNN-K-ctx 3.269
+
+=== Jura repcv MAE ===
+target        Zn     Cd      Cu      Pb
+method                                 
+GNN-GCN   18.161  0.574  12.752  17.965
+GNN-K      8.088  0.365   5.986  10.091
+GNN-SAGE   7.959  0.378   5.893  10.207
+KED-cv     8.682  0.384   6.110  10.359
+KED-sel    8.544  0.385   6.201  10.941
+--- Jura: one Holm family (exploratory) ---
+target       A        B   MAE_A   MAE_B   diff_%   p  p_holm
+    Zn GNN-GCN  KED-sel 18.1606  8.5437 112.5608 0.0     0.0
+    Zn GNN-GCN   KED-cv 18.1606  8.6821 109.1728 0.0     0.0
+    Zn GNN-GCN    GNN-K 18.1606  8.0877 124.5452 0.0     0.0
+    Zn GNN-GCN GNN-SAGE 18.1606  7.9587 128.1870 0.0     0.0
+    Cd GNN-GCN  KED-sel  0.5739  0.3854  48.9089 0.0     0.0
+    Cd GNN-GCN   KED-cv  0.5739  0.3840  49.4374 0.0     0.0
+    Cd GNN-GCN    GNN-K  0.5739  0.3653  57.0889 0.0     0.0
+    Cd GNN-GCN GNN-SAGE  0.5739  0.3780  51.8307 0.0     0.0
+    Cu GNN-GCN  KED-sel 12.7516  6.2007 105.6487 0.0     0.0
+    Cu GNN-GCN   KED-cv 12.7516  6.1105 108.6851 0.0     0.0
+    Cu GNN-GCN    GNN-K 12.7516  5.9864 113.0105 0.0     0.0
+    Cu GNN-GCN GNN-SAGE 12.7516  5.8928 116.3914 0.0     0.0
+    Pb GNN-GCN  KED-sel 17.9648 10.9412  64.1937 0.0     0.0
+    Pb GNN-GCN   KED-cv 17.9648 10.3594  73.4150 0.0     0.0
+    Pb GNN-GCN    GNN-K 17.9648 10.0908  78.0306 0.0     0.0
+    Pb GNN-GCN GNN-SAGE 17.9648 10.2070  76.0054 0.0     0.0
+
+=== Meuse repcv MAE ===
+target        Zn     Cd      Cu      Pb
+method                                 
+GNN-GCN  196.228  2.245  14.393  57.577
+GNN-K    129.586  0.923   8.525  44.872
+KED-cv   113.526  1.044   8.343  41.990
+KED-sel  113.346  1.061   7.835  41.191
+--- Meuse: one Holm family (exploratory) ---
+target       A       B    MAE_A    MAE_B   diff_%   p  p_holm
+    Zn GNN-GCN KED-sel 196.2281 113.3460  73.1232 0.0     0.0
+    Zn GNN-GCN  KED-cv 196.2281 113.5256  72.8492 0.0     0.0
+    Zn GNN-GCN   GNN-K 196.2281 129.5863  51.4265 0.0     0.0
+    Cd GNN-GCN KED-sel   2.2448   1.0609 111.5940 0.0     0.0
+    Cd GNN-GCN  KED-cv   2.2448   1.0444 114.9405 0.0     0.0
+    Cd GNN-GCN   GNN-K   2.2448   0.9234 143.1000 0.0     0.0
+    Cu GNN-GCN KED-sel  14.3934   7.8346  83.7158 0.0     0.0
+    Cu GNN-GCN  KED-cv  14.3934   8.3430  72.5209 0.0     0.0
+    Cu GNN-GCN   GNN-K  14.3934   8.5247  68.8437 0.0     0.0
+    Pb GNN-GCN KED-sel  57.5769  41.1909  39.7807 0.0     0.0
+    Pb GNN-GCN  KED-cv  57.5769  41.9897  37.1215 0.0     0.0
+    Pb GNN-GCN   GNN-K  57.5769  44.8716  28.3146 0.0     0.0

@@ -1,0 +1,7 @@
+Method,Meuse (s),Jura (s),"Full design, Meuse (h)","Full design, Jura (h)"
+OK,0.19,0.67,0.01,0.02
+RK,0.28,1.15,0.01,0.03
+KED-sel,0.87,7.03,0.02,0.20
+NN-GLS,26.9,42.6,0.75,1.18
+GNN-K,52.6,96.7,1.46,2.69
+GNN-sel (sum of the seven candidates),477.8,927.6,13.3,25.8

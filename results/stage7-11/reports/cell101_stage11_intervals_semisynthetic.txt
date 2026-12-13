@@ -1,0 +1,83 @@
+Jura/Meuse intervals done (0.6 min)
+Walker Lake intervals done (17.8 min)
+
+=== 90 % intervals: coverage (target 0.90) | mean width | interval score (lower = better) ===
+
+--- Jura ---
+                           IS                           coverage                     
+target                     Cd      Cu       Pb       Zn       Cd     Cu     Pb     Zn
+method  interval                                                                     
+GNN-K   conformal       2.732  56.193   85.535   58.099    0.905  0.899  0.900  0.904
+        conformal-norm  3.047  50.877   82.533   58.158    0.904  0.902  0.898  0.901
+        native          5.401  86.844  151.485  112.663    0.235  0.242  0.206  0.266
+GNN-sel conformal       2.754  56.003   81.608   59.892    0.904  0.899  0.899  0.905
+KED-cv  conformal       2.883  59.533   90.423   62.977    0.904  0.904  0.903  0.904
+        conformal-norm  2.422  45.795   64.147   54.291    0.900  0.901  0.903  0.900
+        native          2.403  44.830   63.432   54.008    0.866  0.880  0.890  0.881
+KED-sel conformal       2.880  61.588   99.037   62.351    0.904  0.906  0.904  0.904
+        conformal-norm  2.431  46.516   70.629   53.441    0.903  0.904  0.902  0.905
+        native          2.384  45.641   69.967   53.169    0.897  0.890  0.906  0.891
+NN-GLS  conformal       2.735  56.053   77.615   58.596    0.906  0.904  0.899  0.904
+        conformal-norm  3.059  52.928   71.482   59.153    0.900  0.901  0.902  0.900
+        native          6.124  92.081  144.949  126.964    0.125  0.177  0.167  0.188
+Ort     conformal       2.721  56.357   86.079   58.798    0.904  0.901  0.904  0.901
+
+--- Meuse ---
+                            IS                             coverage                     
+target                      Cd       Cu       Pb        Zn       Cd     Cu     Pb     Zn
+method  interval                                                                        
+GNN-K   conformal        8.009   63.600  408.743  1130.644    0.903  0.906  0.905  0.903
+        conformal-norm   8.911   71.334  364.496  1093.657    0.898  0.898  0.905  0.898
+        native          12.369  130.578  691.121  1994.727    0.275  0.186  0.234  0.239
+GNN-sel conformal        8.553   61.909  410.292  1099.744    0.901  0.905  0.911  0.901
+KED-cv  conformal        9.553   64.099  363.950   982.072    0.908  0.905  0.907  0.903
+        conformal-norm   7.960   50.124  282.203   718.962    0.902  0.905  0.907  0.898
+        native           7.187   51.642  276.442   709.111    0.872  0.849  0.863  0.880
+KED-sel conformal        9.519   61.420  356.848   956.512    0.908  0.905  0.903  0.907
+        conformal-norm   8.579   48.867  261.110   702.762    0.906  0.906  0.905  0.901
+        native           7.770   48.476  258.186   688.328    0.876  0.892  0.874  0.892
+NN-GLS  conformal        9.081   61.816  381.271  1039.802    0.903  0.907  0.908  0.899
+        conformal-norm   8.850   67.662  357.354   965.405    0.903  0.899  0.901  0.903
+        native          17.675  140.176  761.589  2092.137    0.097  0.105  0.111  0.142
+Ort     conformal        8.469   60.476  380.339  1000.363    0.905  0.906  0.906  0.903
+
+--- Walker Lake ---
+                                   IS coverage
+target                              V        V
+method        interval                        
+GNN-K         conformal       363.780    0.925
+              native          561.437    0.343
+GNN-K-ctx     conformal       320.882    0.919
+              native          442.466    0.388
+KED-ctx-cv    conformal       414.053    0.901
+              conformal-norm  442.704    0.924
+              native          490.709    0.932
+KED-cv        conformal       451.746    0.905
+              conformal-norm  459.649    0.919
+              native          498.817    0.931
+KED-local     conformal       366.928    0.916
+              conformal-norm  356.671    0.908
+              native          388.944    0.952
+KED-local-ctx conformal       360.347    0.917
+              conformal-norm  347.501    0.907
+              native          380.442    0.950
+semi-synthetic: kriging done (0.1 min); 0 network runs
+
+=== Semi-synthetic (real Walker Lake U): GNN-K-ctx / KED-best per field ===
+   cond  rep  ratio      KED-best
+    add    1  1.087     KED-local
+    add    2  1.110     KED-local
+    add    3  1.154     KED-local
+    add    4  1.099     KED-local
+mult_w0    1  1.068     KED-local
+mult_w0    2  1.080     KED-local
+mult_w0    3  1.060 KED-local-ctx
+mult_w0    4  1.091     KED-local
+mult_w1    1  0.995    KED-ctx-cv
+mult_w1    2  1.072    KED-ctx-cv
+mult_w1    3  1.064    KED-ctx-cv
+mult_w1    4  1.034    KED-ctx-cv
+  add     : geo. mean 1.112; 0/4 fields < 0.90
+  mult_w0 : geo. mean 1.075; 0/4 fields < 0.90
+  mult_w1 : geo. mean 1.041; 0/4 fields < 0.90
+S11: NOT reproduced with the real auxiliary either
