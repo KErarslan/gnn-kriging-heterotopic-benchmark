@@ -1,6 +1,6 @@
 # Graph neural networks and kriging with external drift for spatial interpolation
 
-[![DOI](https://zenodo.org/badge/DOI/NEW_VERSION_DOI.svg)](https://doi.org/NEW_VERSION_DOI)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25157209.svg)](https://doi.org/10.5281/zenodo.25157209)
 
 Code, fold definitions, fold-level predictions, figures and tables for the manuscript
 
@@ -89,8 +89,9 @@ the method name `Ort` (average of GNN-sel and KED-sel; **Avg** in the manuscript
 
 ## Citation
 
-See `CITATION.cff`. Archived releases on Zenodo: v2.0.0 [NEW_VERSION_DOI](https://doi.org/NEW_VERSION_DOI);
+See `CITATION.cff`. Archived releases on Zenodo: v2.0.0 [10.5281/zenodo.25157209](https://doi.org/10.5281/zenodo.25157209);
 v1.0.0 [10.5281/zenodo.23437648](https://doi.org/10.5281/zenodo.23437648).
+All versions (concept DOI, always resolves to the latest): [10.5281/zenodo.23437647](https://doi.org/10.5281/zenodo.23437647).
 
 ## Licence
 

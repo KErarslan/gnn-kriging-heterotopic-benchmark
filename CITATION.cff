@@ -10,5 +10,5 @@ authors:
     orcid: "https://orcid.org/0000-0002-1875-4009"
     affiliation: "Kütahya Dumlupınar University, Department of Mining Engineering"
 keywords: [graph neural networks, kriging with external drift, spatial interpolation, conformal prediction, uncertainty quantification, benchmark, geostatistics]
-doi: NEW_VERSION_DOI
+doi: 10.5281/zenodo.25157209
 repository-code: "https://github.com/KErarslan/gnn-kriging-heterotopic-benchmark"
