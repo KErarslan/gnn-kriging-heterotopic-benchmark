@@ -1,0 +1,34 @@
+  n12_p10_classic: clipped share 0.066
+  n12_p10_rep1: clipped share 0.104
+  n12_p10_rep2: clipped share 0.128
+  n12_p10_rep3: clipped share 0.143
+  n12_p10_rep4: clipped share 0.113
+  n12_p10_rep5: clipped share 0.134
+kriging (global KED): 18 settings
+kriging (local KED): 18 settings (35.0 min so far)
+networks: 24 runs (118.3 min so far)
+  wl_classic: 12.8 min
+  wl_rep1: 12.8 min
+  wl_rep2: 12.7 min
+  wl_rep3: 13.0 min
+  wl_rep4: 12.8 min
+  wl_rep5: 12.4 min
+  n12_p10_classic: 12.5 min
+  n12_p10_rep1: 13.5 min
+  n12_p10_rep2: 13.2 min
+  n12_p10_rep3: 12.1 min
+  n12_p10_rep4: 12.9 min
+  n12_p10_rep5: 12.3 min
+  n12_p20_classic: 12.6 min
+  n12_p20_rep1: 12.8 min
+  n12_p20_rep2: 12.7 min
+  n12_p20_rep3: 12.2 min
+  n12_p20_rep4: 12.3 min
+  n12_p20_rep5: 13.1 min
+  n12_p40_classic: 13.2 min
+  n12_p40_rep1: 13.1 min
+  n12_p40_rep2: 13.3 min
+  n12_p40_rep3: 13.6 min
+  n12_p40_rep4: 14.0 min
+  n12_p40_rep5: 13.5 min
+Stage 12c runs done (273.4 min)

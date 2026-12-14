@@ -4,7 +4,7 @@ Verbatim copy of the markdown cells written into the notebook before each stage 
 
 # Stage 7 — Equal-effort kriging and the anisotropy ablation (v18; added 2026-12-08, after the journal decision)
 
-**Why this stage exists.** The reviewers of the first submission argued that the comparison favoured the networks. Their three points:
+**Why this stage exists.** Three points could make the comparison favour the networks:
 1. The kriging side had a single isotropic structure fitted automatically.
 2. GNN-K receives the separation vector (dx, dy) as an edge feature, so it can learn anisotropy that the kriging model was denied.
 3. KED with the context drift was never run, although the networks received the context features.
@@ -56,7 +56,7 @@ Cells 81–83 run in parallel with `os.cpu_count()` workers and are checkpointed
 
 # Stage 8 — Local KED, maps and diagnostics (v20; added 2026-12-09, after Stage 7)
 
-**Why this stage exists.** Stage 7 left a Walker Lake advantage of about 20 % for the learned-kriging network. That advantage held against equal-effort kriging, equal information and the removal of directional edge features. The relation in Walker Lake is V ≈ x̄(s)·ln(U+1)/10, and its level x̄ changes from place to place. Every KED so far estimated **one global** set of drift coefficients. A reviewer would ask whether kriging with **locally varying** drift coefficients closes the gap, since that is also what the network's local weighting can do. The reviewers also asked for maps, histograms, variograms and summary tables. This stage adds them, and none of them involves new training of a network.
+**Why this stage exists.** Stage 7 left a Walker Lake advantage of about 20 % for the learned-kriging network. That advantage held against equal-effort kriging, equal information and the removal of directional edge features. The relation in Walker Lake is V ≈ x̄(s)·ln(U+1)/10, and its level x̄ changes from place to place. Every KED so far estimated **one global** set of drift coefficients. The question is whether kriging with **locally varying** drift coefficients closes the gap, since that is also what the network's local weighting can do. Maps, histograms, variograms and summary tables are also needed. This stage adds them, and none of them involves new training of a network.
 
 **New method.**
 - **KED-local:** moving-neighbourhood KED. The drift [1, u] or [1, u, u²], with u = standardised log1p U, is re-estimated inside each window of k nearest samples. The candidates are drift order × V scale (raw | log1p) × k (16, 32, 64, 128) × covariance (the v17 isotropic fit, or the structure and anisotropy that KED-cv chose in that setting). They are chosen jointly on the inner folds by declustering-weighted MAE.
@@ -109,7 +109,7 @@ Expected run times:
 - Stages 7–8 left this reading. On Walker Lake, without context features, most of the network's advantage is a *locally varying drift*: local KED closes most of it (GNN-K/KED-local 0.918). With context features, a large advantage remains that no KED reaches, global or local (GNN-K-ctx-iso/KED-local-ctx 0.768).
 - The candidate mechanism: the **level of the target–auxiliary relation is coupled to the auxiliary's neighbourhood (context)**. Neural models can represent that product; KED adds the context only linearly.
 - This stage tests the mechanism on fields where it is switched on and off by design.
-- It also adds the GCN that reviewer 1 asked for.
+- It also adds a standard GCN.
 
 **Generator.** The 64 × 64 torus of the earlier synthetic stages, with 250 samples. The relation is built after Walker Lake: V = L(s)·log(1 + U) + noise.
 
@@ -170,7 +170,7 @@ Both cells are checkpointed. Figures go to `figures/paper_v3`, tables to `result
 **Why this stage exists.**
 - In Stage 9 the networks ran with the reduced budget of the earlier synthetic stages: 2 configurations, ≤ 400 epochs. On Walker Lake they had 8 configurations and ≤ 600 epochs.
 - The kriging side had its full candidate set in both.
-- A reviewer would ask whether the negative Stage 9 result (rule S9c failed; no network below KED-best in any of 32 fields) came from that asymmetry.
+- The question is whether the negative Stage 9 result (rule S9c failed; no network below KED-best in any of 32 fields) came from that asymmetry.
 
 This stage reruns GNN-K-ctx with the **Walker Lake budget**: the same 8-configuration grid (dropout 0.1/0.3 × raw/log1p × k 8/16), epochs 25–600, 5-seed ensemble. Nothing else changes:
 - the 16 fields of conditions `add` and `mult_w1` (A = 1 and 3, 4 replicates; the same fields, samples and folds as Stage 9);

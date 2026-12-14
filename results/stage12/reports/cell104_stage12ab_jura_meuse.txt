@@ -1,0 +1,4 @@
+Locally adaptive conformal: unit tests passed.
+  Jura: 89 log-scale folds refitted; refitted smeared vs saved prediction: max relative difference 1.69e-02
+  Meuse: 88 log-scale folds refitted; refitted smeared vs saved prediction: max relative difference 1.66e-02
+Stage 12a/12b on Jura and Meuse done (11.4 min)

@@ -1,15 +1,15 @@
 Stage,Added,Rule written before the runs,Outcome,Layer
 0,Folds written once; checkpointed result store; smoke test,–,Passed,–
-1,"Baselines on Jura (OK, linear regression, random forest, RK, co-kriging)",Gate: OK and co-kriging reproduce published values for Cd,Gate passed (OK 0.574; co-kriging 0.486),D
+1,"Baselines on Jura (OK, linear regression, random forest, RK, co-kriging)",Gate: OK and co-kriging reproduce published values for Cd,Gate passed on the 259/100 calibration–validation split (MAE: OK 0.574; co-kriging 0.486),D
 2,"Transform selection on inner folds; MLP, GNN-SAGE, GNN-K","GNN-K vs RK on Jura, paired Wilcoxon, Holm over four targets","Cd −8.9% (Holm p = 0.047), Pb −2.5% (Holm p = 0.047); Zn, Cu n.s.",C
 3,Walker Lake against the exhaustive truth; five random samples,–,GNN-K lowest MAE among methods without context features,E
 4,"Synthetic factorial (non-linearity, varying coefficient, spatial share)",H2a–H2c,H2a supported; H2b not; H2c supported,D
 4b,Anisotropy and proportional effect,"H3a, H3b",H3a not supported; H3b partly,D
 4c,Context features of U; null control (rotated U),H4a–H4d,Context lowered every method's MAE; null control passed in 6/6 samples,D
 4d,Additive vs multiplicative form × noise,H5a–H5c,Form effect not supported (5/10); noise effect supported (10/10),D
-4e,Noise dose (4 levels × 2 forms × 5 replicates),H6a–H6c,KED-sel lower MAE than GNN-K in 40/40 runs (geometric mean 0.74),D
-4f–4i,"Walker Lake latent surface reconstructed, rotated, decomposed (against KED-sel)","H7, H8",Supported against KED-sel; reading withdrawn after Stage 7 (A.2),D
-4g–4h,"KED-lin, KED-spline; KED-sel chosen on inner folds","J1, J2; H6b′, H7′",Conclusions unchanged,D
+4e,Noise dose (4 levels × 2 forms × 5 replicates),H6a–H6c,KED-sel lower MAE than GNN-K in 40/40 runs (GNN-K/KED-sel geometric mean about 1.35),D
+"4f, 4i","Walker Lake latent surface reconstructed, rotated, decomposed (against KED-sel)","H7, H8",Supported against KED-sel; reading withdrawn after Stage 7 (A.2),D
+"4g, 4h","KED-lin, KED-spline; KED-sel chosen on inner folds","J1, J2; H6b′, H7′",Conclusions unchanged,D
 4j,Meuse (replication),M1–M3,GNN-K Zn +14.3% vs KED-sel (Holm p < 0.001); others n.s.,D
 5,Six further neural candidates; GNN-sel (equal effort on the neural side),"H9-1, decision rules (a)–(c)","Decision (c), mixed",R
 5′,Comparisons with fixed variants,–,NN-GLS vs KED-lin: Jura −4.3 to −9.8%,PH
@@ -19,3 +19,6 @@ Stage,Added,Rule written before the runs,Outcome,Layer
 9,Gaussian synthetic fields with coupling; GNN-GCN,S9a–S9d,"S9a, S9b hold; S9c, S9d fail: mechanism not supported",R
 10,Full network budget on Stage 9 fields,S10,Budget does not explain the Stage 9 result,R
 11,Prediction intervals; semi-synthetic fields on the real U,S11 (intervals descriptive),Not reproduced with the real auxiliary,R
+12a,GNN-K refitted without the smearing factor,—,"MAE 0.1–2.7% lower (soil), 1.4% (Walker Lake)",PH
+12b,Locally adaptive conformal intervals for both families,—,Networks equal or lower than KED with the same scale; kriging variance lowest,PH
+12c,Noise dose on the real Walker Lake field,S12,"Noise reduces the advantage (GM 0.78, 1.04, 1.42, 1.37 at p = 0, 0.1, 0.2, 0.4)",R

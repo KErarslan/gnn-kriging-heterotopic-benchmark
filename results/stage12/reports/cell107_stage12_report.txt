@@ -1,0 +1,114 @@
+=== 12a: GNN-K with (saved) and without the smearing factor; MAE on the original scale ===
+              log folds  MAE saved  MAE refit smeared  MAE plain exp  ratio plain/smeared
+data  target                                                                             
+Jura  Cd           1.00      0.365              0.365          0.358                0.979
+      Cu           1.00      5.986              5.986          5.825                0.973
+      Pb           0.84     10.091             10.096         10.050                0.995
+      Zn           0.72      8.088              8.088          8.077                0.999
+Meuse Cd           1.00      0.923              0.924          0.913                0.988
+      Cu           0.92      8.525              8.526          8.415                0.987
+      Pb           0.84     44.872             44.864         44.440                0.991
+      Zn           0.76    129.586            129.584        128.628                0.993
+
+Walker Lake (mean over six samples):
+             MAE  MAE_nosmear
+method                       
+GNN-K      45.09        44.45
+GNN-K-ctx  37.84        37.83
+
+=== 12b: interval score relative to KED-cv conformal-norm; geometric mean over targets (K = 12) ===
+interval       conformal  conformal-knn  conformal-norm  native
+data  method                                                   
+Jura  GNN-K        1.185          1.203           1.178   2.134
+      GNN-sel      1.182          1.200             NaN     NaN
+      KED-cv       1.261          1.306           1.000   0.989
+      KED-sel      1.298          1.335           1.025   1.012
+      NN-GLS       1.159          1.177           1.154   2.277
+      Ort          1.191          1.230             NaN     NaN
+Meuse GNN-K        1.306          1.141           1.330   2.290
+      GNN-sel      1.311          1.170             NaN     NaN
+      KED-cv       1.282          1.160           1.000   0.974
+      KED-sel      1.253          1.137           0.987   0.954
+      NN-GLS       1.288          1.145           1.264   2.643
+      Ort          1.246          1.116             NaN     NaN
+
+conformal-knn coverage:
+               coverage  coverage_top10
+data  method                           
+Jura  GNN-K       0.902           0.606
+      GNN-sel     0.903           0.596
+      KED-cv      0.904           0.579
+      KED-sel     0.903           0.574
+      NN-GLS      0.901           0.575
+      Ort         0.900           0.583
+Meuse GNN-K       0.904           0.771
+      GNN-sel     0.900           0.725
+      KED-cv      0.909           0.719
+      KED-sel     0.901           0.723
+      NN-GLS      0.901           0.701
+      Ort         0.900           0.725
+
+best interval per method (relative IS):
+method  GNN-K  GNN-sel  KED-cv  KED-sel  NN-GLS    Ort
+data                                                  
+Jura    1.178    1.182   0.989    1.012   1.154  1.191
+Meuse   1.141    1.170   0.974    0.954   1.145  1.116
+
+sensitivity to K (relative IS, geometric mean over targets):
+K                 6      12     24
+data  method                      
+Jura  GNN-K    1.261  1.203  1.182
+      GNN-sel  1.246  1.200  1.172
+      KED-cv   1.350  1.306  1.251
+      KED-sel  1.387  1.335  1.291
+      NN-GLS   1.216  1.177  1.150
+      Ort      1.278  1.230  1.189
+Meuse GNN-K    1.128  1.141  1.215
+      GNN-sel  1.133  1.170  1.236
+      KED-cv   1.148  1.160  1.231
+      KED-sel  1.135  1.137  1.194
+      NN-GLS   1.142  1.145  1.199
+      Ort      1.092  1.116  1.179
+
+Walker Lake: interval score relative to KED-local-ctx conformal-norm (geometric mean over six samples)
+interval       conformal  conformal-knn  conformal-norm  native
+method                                                         
+GNN-K              1.047          0.978             NaN   1.614
+GNN-K-ctx          0.923          0.815             NaN   1.273
+KED-ctx-cv         1.190          1.024           1.270   1.406
+KED-cv             1.295          1.155           1.312   1.417
+KED-local          1.055          1.010           1.025   1.112
+KED-local-ctx      1.037          0.970           1.000   1.088
+               coverage  coverage_top10
+method                                 
+GNN-K             0.923           0.825
+GNN-K-ctx         0.921           0.798
+KED-ctx-cv        0.906           0.761
+KED-cv            0.913           0.768
+KED-local         0.913           0.802
+KED-local-ctx     0.914           0.805
+
+=== 12c: GNN-K-ctx / KED-best on the noise-free test nodes, per noise share p ===
+p          0.0    0.1    0.2    0.4
+sample                             
+classic  0.760  0.983  1.206  1.150
+rep1     0.869  1.016  4.380  1.060
+rep2     0.819  0.982  1.000  1.100
+rep3     0.825  1.038  1.141  0.944
+rep4     0.680  0.855  1.095  4.919
+rep5     0.764  1.477  1.262  1.057
+p                  0.0            0.1            0.2            0.4
+sample                                                             
+classic     KED-ctx-cv  KED-local-ctx     KED-ctx-cv  KED-local-ctx
+rep1        KED-ctx-cv  KED-local-ctx      KED-local  KED-local-ctx
+rep2        KED-ctx-cv  KED-local-ctx  KED-local-ctx     KED-ctx-cv
+rep3     KED-local-ctx  KED-local-ctx  KED-local-ctx  KED-local-ctx
+rep4        KED-ctx-cv     KED-ctx-cv      KED-local      KED-local
+rep5        KED-ctx-cv      KED-local  KED-local-ctx     KED-ctx-cv
+  p = 0.0: geo. mean 0.784; 6/6 samples < 0.90
+  p = 0.1: geo. mean 1.043; 1/6 samples < 0.90
+  p = 0.2: geo. mean 1.424; 0/6 samples < 0.90
+  p = 0.4: geo. mean 1.369; 0/6 samples < 0.90
+order r(0) < r(0.1) < r(0.2) < r(0.4): False; r(0.4) ≥ 0.95: True; r(0.4) − r(0) = 0.585
+S12: noise REDUCES the advantage
+saved FigS12_noise_dose

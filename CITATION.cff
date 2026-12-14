@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the article and the archived release."
 title: "Graph neural networks and kriging with external drift for spatial interpolation: code and results"
-version: 2.0.0
-date-released: 2026-12-13
+version: 2.1.0
+date-released: 2026-12-14
 license: MIT
 authors:
   - family-names: Erarslan
@@ -10,5 +10,5 @@ authors:
     orcid: "https://orcid.org/0000-0002-1875-4009"
     affiliation: "Kütahya Dumlupınar University, Department of Mining Engineering"
 keywords: [graph neural networks, kriging with external drift, spatial interpolation, conformal prediction, uncertainty quantification, benchmark, geostatistics]
-doi: 10.5281/zenodo.25157209
+doi: 10.5281/zenodo.25203992
 repository-code: "https://github.com/KErarslan/gnn-kriging-heterotopic-benchmark"
